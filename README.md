@@ -1,8 +1,8 @@
-# infinite-canvas-muse-bridge
+# h-canvas-muse-bridge
 
-无限画布连接桥与 Flow 伴侣。
+H-Canvas 远程连接桥与 Flow 伴侣。
 
-让另一台机器上的远程 agent 或脚本，安全地操作你本地运行的 [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas) 无限画布；再配一个画布插件，把图片节点和 Google Flow 网页之间的手工搬运省掉。
+让另一台机器上的远程 agent 或脚本，安全地操作你本地运行的 [H-Canvas](https://github.com/shihonghao/h-canvas)（兼容上游 [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas)）无限画布；再配一个画布插件，把图片节点和 Google Flow 网页之间的手工搬运省掉。
 
 画布服务本身没有鉴权，只绑本机，它的接口里有装插件跑代码、任意地址网络代理、存储全量删改、用已存密钥调模型这些东西。所以这个仓库的核心不是「把端口透传出去」，恰恰相反：它在画布前面加一层只放行四个端点的白名单代理，其余一切都出不了本机。
 
@@ -53,14 +53,15 @@ Windows 上的 proxy.mjs ─────┘   ▲ 只转发 4 个端点，Host �
 
 ## 桥的安装
 
-前置：Windows 上克隆好的 basketikun/infinite-canvas、Node 22+、pnpm、连上的 Tailscale；调用方只要 Node 22+。
+前置：Windows 上克隆好的 [shihonghao/h-canvas](https://github.com/shihonghao/h-canvas)（或上游 basketikun/infinite-canvas）、Node 22+、pnpm、连上的 Tailscale；调用方只要 Node 22+。
 
 ### Windows 侧（画布在的那台机器）
 
 把本仓库克隆或拷到 Windows 上，`bridge/` 里的 `start-canvas.ps1`、`stop-canvas.ps1`、`proxy.mjs`、`shared.mjs` 要放在一起。第一次跑带上画布仓库路径，之后脚本会记住：
 
 ```powershell
-cd <本仓库路径>\bridge
+git clone https://github.com/shihonghao/h-canvas-muse-bridge.git
+cd h-canvas-muse-bridge\bridge
 powershell -ExecutionPolicy Bypass -File .\start-canvas.ps1 -CanvasDir <画布仓库路径>
 ```
 
@@ -123,6 +124,16 @@ node bridge/test/run-tests.mjs
 真跑的集成测试，不碰你的画布和 tailnet：mock 服务模仿画布的 Host 白名单、同源检查、白名单端点和全部危险端点，mock 隧道只懂 CONNECT，代理和 CLI 都是真子进程。覆盖无/错 token 401、危险路径全 404 且没到上游、Host 改写、Origin 和 token 不透传、插件工具与危险调用的双层拦截、请求体超限、默认拒绝 `0.0.0.0`、日志不含 token，以及隧道路由的自动选择、显式覆盖和 `off`。测试里的 token 和 `100.x` 地址全是编造的测试值，mock 隧道在本机就把连接截住了。
 
 一个注意点：mock 隧道要听本机 3130 端口（自动模式验的就是端口真被换成 3130），那个端口被占着时测试起不来，先腾出来再跑。PowerShell 脚本没法在这套测试里跑，第一次在真 Windows 上用请盯着输出。
+
+## H-Canvas 集合
+
+本仓库属于 `h-canvas-suite` 三仓集合：
+
+| 仓库 | 角色 | 说明 |
+| --- | --- | --- |
+| [shihonghao/h-canvas](https://github.com/shihonghao/h-canvas) | 画布本体 | 开源 AI 创作无限画布工作台（Web / CLI / Desktop） |
+| [shihonghao/h-canvas-comfyui](https://github.com/shihonghao/h-canvas-comfyui) | ComfyUI 渠道独立插件 | 零宿主改动接入原生 ComfyUI API 工作流 |
+| [shihonghao/h-canvas-muse-bridge](https://github.com/shihonghao/h-canvas-muse-bridge) | 远端白名单代理与 Flow 伴侣（本仓库） | 面向远程 Agent 的白名单安全代理与 Google Flow 手动伴侣插件 |
 
 ## 许可
 
