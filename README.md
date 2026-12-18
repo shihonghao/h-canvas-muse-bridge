@@ -1,4 +1,6 @@
-# infinite-canvas 连接桥与 Flow 伴侣
+# infinite-canvas-muse-bridge
+
+无限画布连接桥与 Flow 伴侣。
 
 让另一台机器上的远程 agent 或脚本，安全地操作你本地运行的 [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas) 无限画布；再配一个画布插件，把图片节点和 Google Flow 网页之间的手工搬运省掉。
 
