@@ -1,0 +1,18 @@
+# 真配置和凭据：一律不进仓库。canvas-bridge.json 里有真 token，
+# cloud.json / .local/ 是调用方那边的本地状态。模板只有
+# bridge/config.example.json，里面全是占位符。
+canvas-bridge.json
+cloud.json
+.local/
+.env
+.env.*
+!.env.example
+
+# 运行时日志
+*.log
+
+# 依赖和系统杂物（桥和插件都是零依赖，node_modules 不该出现）
+node_modules/
+.DS_Store
+Thumbs.db
+Desktop.ini

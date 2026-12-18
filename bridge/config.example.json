@@ -1,0 +1,9 @@
+{
+  "token": "<你自己生成的随机 token，至少 24 字符，别用这个占位符>",
+  "bind": "100.x.x.x",
+  "port": 17372,
+  "upstream": "http://127.0.0.1:17371",
+  "allowPluginTools": false,
+  "maxBodyMb": 12,
+  "timeoutMs": 40000
+}

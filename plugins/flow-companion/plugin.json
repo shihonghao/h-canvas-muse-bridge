@@ -1,0 +1,6 @@
+{
+  "name": "Flow 伴侣",
+  "version": "1.2.0",
+  "author": "shihonghao",
+  "description": "纯图片节点加 Flow 手工搬运:复制提示词去 Google Flow 手动生成,再把下载的图贴回原节点;不调用 Flow 接口"
+}
